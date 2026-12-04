@@ -7,29 +7,34 @@ import img from '../utils/imgPath';
 
 export default function Home() {
   const svgRef = useRef(null);
+  const svgMobileRef = useRef(null);
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const svgEl = svgRef.current;
-    if (!svgEl) return;
+    // Shared scratch-reveal animation for desktop and mobile banners
+    const runScratch = (svgEl, duration) => {
+      if (!svgEl) return null;
+      const tl = gsap.timeline({
+        defaults: { duration, ease: 'power1.inOut' },
+        onComplete: () => {
+          svgEl.classList.add('hide');
+        }
+      });
+      svgEl.querySelectorAll('path').forEach((path) => {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+        tl.to(path, { strokeDashoffset: 0 });
+      });
+      return tl;
+    };
 
-    const paths = Array.from(svgEl.querySelectorAll('path'));
-    const tl = gsap.timeline({
-      defaults: { duration: 2, ease: 'power1.inOut' },
-      onComplete: () => {
-        svgEl.classList.add('hide');
-      }
-    });
-
-    paths.forEach((path) => {
-      const length = path.getTotalLength();
-      path.style.strokeDasharray = length;
-      path.style.strokeDashoffset = length;
-      tl.to(path, { strokeDashoffset: 0 });
-    });
+    const tlDesktop = runScratch(svgRef.current, 2);
+    const tlMobile = runScratch(svgMobileRef.current, 3);
 
     return () => {
-      tl.kill();
+      tlDesktop && tlDesktop.kill();
+      tlMobile && tlMobile.kill();
     };
   }, []);
 
@@ -41,7 +46,26 @@ export default function Home() {
         {/* Title Section */}
         <section id="title">
           <div className="hero-title">
-            <img src={img('/imgs/bg-m.svg')} alt="background" className="mobile-bg" />
+            <div className="mobile-bg banner-m">
+              <img src={img('/imgs/bg-m.svg')} alt="background" className="real-m" />
+              <svg
+                ref={svgMobileRef}
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 350 704"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs>
+                  <mask id="scratchMaskM">
+                    <rect width="100%" height="100%" fill="black" />
+                    <g fill="none" stroke="white" strokeWidth="120" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M-30,20 C120,0 250,40 380,30 C250,90 100,110 -30,140 C120,150 260,180 380,200 C240,260 90,270 -30,300 C130,320 250,340 380,360 C250,420 100,430 -30,460 C120,480 260,500 380,520 C240,580 90,590 -30,620 C130,640 250,680 380,720" />
+                    </g>
+                  </mask>
+                </defs>
+                <rect width="350" height="704" fill="#f5cd53" />
+                <image href={img('/imgs/bg-m.svg')} width="350" height="704" mask="url(#scratchMaskM)" />
+              </svg>
+            </div>
             <div className="bg-animation">
               <div className="banner">
                 <div className="real">
