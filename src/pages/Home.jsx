@@ -1,3 +1,4 @@
+import usePageTitle from '../utils/usePageTitle';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
@@ -6,6 +7,7 @@ import Footer from '../components/Footer';
 import img from '../utils/imgPath';
 
 export default function Home() {
+  usePageTitle('MengChieh Portfolio | UI/UX 設計 & 前端');
   const svgRef = useRef(null);
   const svgMobileRef = useRef(null);
   const containerRef = useRef(null);
@@ -195,9 +197,9 @@ export default function Home() {
             <div>
               <Link to="/design" style={{ display: 'block', textDecoration: 'none' }}>
                 <div className="design-img">
-                  <img src={img('/imgs/work/design/beachclean-bag.jpg')} alt="Beachclean project" />
-                  <img src={img('/imgs/work/design/coffee.jpg')} alt="Coffee package" />
-                  <img src={img('/imgs/work/design/National Palace Museum-bag.jpg')} alt="Museum bag" />
+                  <img loading="lazy" src={img('/imgs/work/design/beachclean-bag.jpg')} alt="Beachclean project" />
+                  <img loading="lazy" src={img('/imgs/work/design/coffee.jpg')} alt="Coffee package" />
+                  <img loading="lazy" src={img('/imgs/work/design/National Palace Museum-bag.jpg')} alt="Museum bag" />
                 </div>
               </Link>
               <div className="introduce">
@@ -217,9 +219,9 @@ export default function Home() {
             <div>
               <Link to="/illustration" style={{ display: 'block', textDecoration: 'none' }}>
                 <div className="design-img">
-                  <img src={img('/imgs/work/illustration/sunflowers-1x1.jpg')} alt="Sunflowers" />
-                  <img src={img('/imgs/work/illustration/LOHAS-1x1.jpg')} alt="LOHAS" />
-                  <img src={img('/imgs/work/illustration/market-1x1.jpg')} alt="Market" />
+                  <img loading="lazy" src={img('/imgs/work/illustration/sunflowers-1x1.jpg')} alt="Sunflowers" />
+                  <img loading="lazy" src={img('/imgs/work/illustration/LOHAS-1x1.jpg')} alt="LOHAS" />
+                  <img loading="lazy" src={img('/imgs/work/illustration/market-1x1.jpg')} alt="Market" />
                 </div>
               </Link>
               <div className="introduce">
@@ -239,9 +241,9 @@ export default function Home() {
             <div>
               <Link to="/japanese" style={{ display: 'block', textDecoration: 'none' }}>
                 <div className="design-img">
-                  <img src={img('/imgs/work/japanese/kamingu.jpg')} alt="Kamingu" />
-                  <img src={img('/imgs/work/japanese/akdsfkajhfakjh-1024x835.jpg')} alt="Note slide" />
-                  <img src={img('/imgs/work/japanese/idol_fan_woman.png')} alt="Yume Joshi" />
+                  <img loading="lazy" src={img('/imgs/work/japanese/kamingu.jpg')} alt="Kamingu" />
+                  <img loading="lazy" src={img('/imgs/work/japanese/akdsfkajhfakjh-1024x835.jpg')} alt="Note slide" />
+                  <img loading="lazy" src={img('/imgs/work/japanese/idol_fan_woman.png')} alt="Yume Joshi" />
                 </div>
               </Link>
               <div className="introduce">

@@ -1,9 +1,11 @@
+import usePageTitle from '../utils/usePageTitle';
 import React, { useEffect } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import img from '../utils/imgPath';
 
 export default function AboutMe() {
+  usePageTitle('關於我 | MengChieh Portfolio');
   useEffect(() => {
     document.body.classList.add('aboutme-body');
     return () => {

@@ -1,3 +1,4 @@
+import usePageTitle from '../utils/usePageTitle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import jpData from '../data/work-jp.json';
@@ -12,6 +13,7 @@ const mockupImages = {
 };
 
 export default function JapaneseWork() {
+  usePageTitle('日文筆記 | MengChieh Portfolio');
   return (
     <div className="design-page-wrapper">
       <div className="page-wrapper">
@@ -32,7 +34,7 @@ export default function JapaneseWork() {
                     <div className="title">{title}</div>
                     <div className="design-img">
                       <Link to={`/japanese/${idx}`} style={{ display: 'block', width: '100%', height: '100%' }}>
-                        <img src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
+                        <img loading="lazy" src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
                       </Link>
                     </div>
                     <div className="text"></div>

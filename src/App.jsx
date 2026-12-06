@@ -1,8 +1,9 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Helpers
 import ScrollToTop from './components/ScrollToTop';
+import RevealOnScroll from './components/RevealOnScroll';
 
 // Pages
 import Home from './pages/Home';
@@ -28,8 +29,9 @@ import './styles/global-overrides.css';
 
 export default function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
+      <RevealOnScroll />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutMe />} />

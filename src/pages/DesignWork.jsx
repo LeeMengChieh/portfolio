@@ -1,3 +1,4 @@
+import usePageTitle from '../utils/usePageTitle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import designData from '../data/work-d.json';
@@ -42,6 +43,7 @@ const displayTitles = {
 };
 
 export default function DesignWork() {
+  usePageTitle('設計作品 | MengChieh Portfolio');
   const webDesignIndices = [14, 0, 1, 2];
   const graphicDesignRows = [
     [3, 4, 5],
@@ -62,7 +64,7 @@ export default function DesignWork() {
         <div className="title">{title}</div>
         <div className="design-img">
           <Link to={`/design/${index}`} style={{ display: 'block', width: '100%', height: '100%' }}>
-            <img src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
+            <img loading="lazy" src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
           </Link>
         </div>
         <div className="text"></div>

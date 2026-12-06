@@ -1,3 +1,4 @@
+import usePageTitle from '../utils/usePageTitle';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import illData from '../data/work-ill.json';
@@ -44,6 +45,7 @@ const displayTitles = {
 };
 
 export default function Illustration() {
+  usePageTitle('插畫作品 | MengChieh Portfolio');
   const chunkArray = (arr, size) => {
     const chunked = [];
     for (let i = 0; i < arr.length; i += size) {
@@ -76,7 +78,7 @@ export default function Illustration() {
                       <div className="title">{title}</div>
                       <div className="design-img">
                         <Link to={`/illustration/${globalIndex}`} style={{ display: 'block', width: '100%', height: '100%' }}>
-                          <img src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
+                          <img loading="lazy" src={img(imgSrc)} alt={title} style={{ display: 'block', width: '100%' }} />
                         </Link>
                       </div>
                       <div className="text"></div>
